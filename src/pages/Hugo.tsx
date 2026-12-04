@@ -10,7 +10,7 @@ export default function Hugo() {
       className="pb-24"
     >
       <div className="w-full relative bg-stone-800 overflow-hidden flex justify-center">
-        <img src="/images/pp1.webp" alt="강휴고" className="w-full h-auto object-contain opacity-80" referrerPolicy="no-referrer" />
+        <img src={`${import.meta.env.BASE_URL}images/pp1.webp`} alt="강휴고" className="w-full h-auto object-contain opacity-80" referrerPolicy="no-referrer" />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent"></div>
         <div className="absolute bottom-4 left-6">
           <h1 className="text-4xl font-black text-white tracking-tight">강휴고</h1>
@@ -79,7 +79,7 @@ export default function Hugo() {
             {galleryNumbers.map((num) => (
               <div key={num} className="w-full bg-stone-800 rounded-xl overflow-hidden flex justify-center">
                 <img 
-                  src={`/images/A_${num}.webp`} 
+                  src={`${import.meta.env.BASE_URL}images/A_${num}.webp`} 
                   alt={`강휴고 일러스트 ${num}`} 
                   className="w-full h-auto object-contain" 
                   referrerPolicy="no-referrer" 

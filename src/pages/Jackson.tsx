@@ -10,7 +10,7 @@ export default function Jackson() {
       className="pb-24"
     >
       <div className="w-full relative bg-stone-800 overflow-hidden flex justify-center">
-        <img src="/images/pp2.webp" alt="강잭슨" className="w-full h-auto object-contain opacity-80" referrerPolicy="no-referrer" />
+        <img src={`${import.meta.env.BASE_URL}images/pp2.webp`} alt="강잭슨" className="w-full h-auto object-contain opacity-80" referrerPolicy="no-referrer" />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent"></div>
         <div className="absolute bottom-4 left-6">
           <h1 className="text-4xl font-black text-emerald-500 tracking-tight">강잭슨</h1>
@@ -79,7 +79,7 @@ export default function Jackson() {
             {galleryNumbers.map((num) => (
               <div key={num} className="w-full bg-stone-800 rounded-xl overflow-hidden flex justify-center">
                 <img 
-                  src={`/images/B_${num}.webp`} 
+                  src={`${import.meta.env.BASE_URL}images/B_${num}.webp`} 
                   alt={`강잭슨 일러스트 ${num}`} 
                   className="w-full h-auto object-contain" 
                   referrerPolicy="no-referrer" 

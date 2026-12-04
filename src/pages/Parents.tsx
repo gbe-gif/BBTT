@@ -16,7 +16,7 @@ export default function Parents() {
 
         <section>
           <div className="w-full bg-stone-800 rounded-xl overflow-hidden mb-4 flex justify-center">
-            <img src="/images/E_20.webp" alt="아버지" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
+            <img src={`${import.meta.env.BASE_URL}images/E_20.webp`} alt="아버지" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
           </div>
           <h2 className="text-2xl font-bold text-amber-500 mb-4 border-b border-stone-700 pb-2">아버지 (백공작 수인)</h2>
           <ul className="list-disc list-outside ml-5 space-y-2 leading-relaxed break-keep">
@@ -30,7 +30,7 @@ export default function Parents() {
 
         <section>
           <div className="w-full bg-stone-800 rounded-xl overflow-hidden mb-4 flex justify-center">
-            <img src="/images/D_19.webp" alt="어머니" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
+            <img src={`${import.meta.env.BASE_URL}images/D_19.webp`} alt="어머니" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
           </div>
           <h2 className="text-2xl font-bold text-amber-500 mb-4 border-b border-stone-700 pb-2">어머니 (흑표범 수인)</h2>
           <ul className="list-disc list-outside ml-5 space-y-2 leading-relaxed break-keep">

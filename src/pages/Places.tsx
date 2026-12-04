@@ -12,10 +12,10 @@ export default function Places() {
         <section>
           <div className="flex flex-col gap-2 mb-4">
             <div className="w-full bg-stone-800 rounded-xl overflow-hidden flex justify-center">
-              <img src="/images/BG_21.webp" alt="보금자리 단지" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
+              <img src={`${import.meta.env.BASE_URL}images/BG_21.webp`} alt="보금자리 단지" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
             </div>
             <div className="w-full bg-stone-800 rounded-xl overflow-hidden flex justify-center">
-              <img src="/images/BG_22.webp" alt="보금자리 실내" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
+              <img src={`${import.meta.env.BASE_URL}images/BG_22.webp`} alt="보금자리 실내" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
             </div>
           </div>
           <h2 className="text-2xl font-bold text-stone-100 mb-4 border-b border-stone-700 pb-2">
@@ -32,7 +32,7 @@ export default function Places() {
 
         <section>
           <div className="w-full bg-stone-800 rounded-xl overflow-hidden mb-4 flex justify-center">
-            <img src="/images/BG_24.webp" alt="휴고짐" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
+            <img src={`${import.meta.env.BASE_URL}images/BG_24.webp`} alt="휴고짐" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
           </div>
           <h2 className="text-2xl font-bold text-stone-100 mb-4 border-b border-stone-700 pb-2">🐾 휴고짐</h2>
           <ul className="list-disc list-outside ml-5 space-y-2 leading-relaxed break-keep">
@@ -45,7 +45,7 @@ export default function Places() {
 
         <section>
           <div className="w-full bg-stone-800 rounded-xl overflow-hidden mb-4 flex justify-center">
-            <img src="/images/BG_25.webp" alt="창고형 약국" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
+            <img src={`${import.meta.env.BASE_URL}images/BG_25.webp`} alt="창고형 약국" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
           </div>
           <h2 className="text-2xl font-bold text-stone-100 mb-4 border-b border-stone-700 pb-2">🐾 창고형 약국</h2>
           <ul className="list-disc list-outside ml-5 space-y-2 leading-relaxed break-keep">
@@ -57,7 +57,7 @@ export default function Places() {
 
         <section>
           <div className="w-full bg-stone-800 rounded-xl overflow-hidden mb-4 flex justify-center">
-            <img src="/images/BG_23.webp" alt="부모님댁" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
+            <img src={`${import.meta.env.BASE_URL}images/BG_23.webp`} alt="부모님댁" className="w-full h-auto object-contain" referrerPolicy="no-referrer" />
           </div>
           <h2 className="text-2xl font-bold text-stone-100 mb-4 border-b border-stone-700 pb-2">🐾 부모님댁</h2>
           <ul className="list-disc list-outside ml-5 space-y-2 leading-relaxed break-keep">
