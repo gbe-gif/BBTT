@@ -15,19 +15,28 @@ import Parents from './pages/Parents';
 
 type Page = 'home' | 'places' | 'hugo' | 'jackson' | 'levi' | 'parents';
 
+const titles = {
+    ko: ['빡통 테토 삼형제의', '애지중지 막내입니다'],
+    en: ['My Three Meathead Brothers', 'Absolutely Dote on Me'],
+    ja: ['脳筋三兄弟に溺愛される', '末っ子です'],
+  };
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>('home');
 
   const [language, setLanguage] = useState<Language>(() => {
-    try { return localStorage.getItem('bbtt-language') === 'en' ? 'en' : 'ko'; }
+    try {
+      const saved = localStorage.getItem('bbtt-language');
+      return saved === 'en' || saved === 'ja' ? saved : 'ko';
+    }
     catch { return 'ko'; }
   });
-  const english = language === 'en';
+  const title = titles[language];
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = english ? "My Three Meathead Brothers Absolutely Dote on Me" : "빡통 테토 삼형제의 애지중지 막내입니다";
+    document.title = title.join(language === 'ja' ? '' : ' ');
     try { localStorage.setItem('bbtt-language', language); } catch { /* Storage is optional. */ }
-  }, [language, english]);
+  }, [language, title]);
 
   const renderPage = () => {
     switch (currentPage) {
@@ -42,12 +51,12 @@ export default function App() {
   };
 
   const navItems = [
-    { id: 'home', label: english ? 'Home' : '홈', icon: HomeIcon, color: 'text-stone-400', activeColor: 'text-stone-100' },
-    { id: 'places', label: english ? 'Places' : '장소', icon: MapPin, color: 'text-stone-400', activeColor: 'text-stone-100' },
-    { id: 'hugo', label: english ? 'Hugo' : '휴고', icon: Dumbbell, color: 'text-stone-400', activeColor: 'text-white' },
-    { id: 'jackson', label: english ? 'Jackson' : '잭슨', icon: Flame, color: 'text-stone-400', activeColor: 'text-emerald-500' },
-    { id: 'levi', label: english ? 'Levi' : '레비', icon: ShieldPlus, color: 'text-stone-400', activeColor: 'text-sky-400' },
-    { id: 'parents', label: english ? 'Parents' : '부모님', icon: Users, color: 'text-stone-400', activeColor: 'text-amber-500' },
+    { id: 'home', label: { ko: '홈', en: 'Home', ja: 'ホーム' }[language], icon: HomeIcon, color: 'text-stone-400', activeColor: 'text-stone-100' },
+    { id: 'places', label: { ko: '장소', en: 'Places', ja: '場所' }[language], icon: MapPin, color: 'text-stone-400', activeColor: 'text-stone-100' },
+    { id: 'hugo', label: { ko: '휴고', en: 'Hugo', ja: 'ヒューゴ' }[language], icon: Dumbbell, color: 'text-stone-400', activeColor: 'text-white' },
+    { id: 'jackson', label: { ko: '잭슨', en: 'Jackson', ja: 'ジャクソン' }[language], icon: Flame, color: 'text-stone-400', activeColor: 'text-emerald-500' },
+    { id: 'levi', label: { ko: '레비', en: 'Levi', ja: 'レヴィ' }[language], icon: ShieldPlus, color: 'text-stone-400', activeColor: 'text-sky-400' },
+    { id: 'parents', label: { ko: '부모님', en: 'Parents', ja: '両親' }[language], icon: Users, color: 'text-stone-400', activeColor: 'text-amber-500' },
   ] as const;
 
   return (
@@ -56,19 +65,18 @@ export default function App() {
         
         {/* Header */}
         <header className="sticky top-0 z-10 bg-zinc-900/80 backdrop-blur-md border-b border-stone-800 p-4">
-          <div role="group" aria-label={english ? 'Language' : '언어 선택'} className="flex justify-end gap-1 mb-2">
+          <div role="group" aria-label={{ ko: '언어 선택', en: 'Language', ja: '言語選択' }[language]} className="flex justify-end gap-1 mb-2">
             {(['ko', 'en', 'ja'] as const).map(code => (
-              <button key={code} type="button" lang={code} disabled={code === 'ja'}
+              <button key={code} type="button" lang={code}
                 aria-pressed={language === code}
-                title={code === 'ja' ? (english ? 'Japanese coming soon' : '일본어 준비 중') : undefined}
-                onClick={() => { if (code !== 'ja') setLanguage(code); }}
-                className="rounded px-3 py-2 text-sm font-semibold text-stone-400 aria-pressed:bg-stone-700 aria-pressed:text-white disabled:opacity-50">
+                onClick={() => setLanguage(code)}
+                className="rounded px-3 py-2 text-sm font-semibold text-stone-400 aria-pressed:bg-stone-700 aria-pressed:text-white">
                 {{ ko: 'Kor', en: 'Eng', ja: 'Jp' }[code]}
               </button>
             ))}
           </div>
           <h1 className="text-center font-black text-lg tracking-tight text-stone-200 leading-tight">
-            {english ? <>My Three Meathead Brothers<br />Absolutely Dote on Me</> : <>빡통 테토 삼형제의<br />애지중지 막내입니다</>}
+            {title[0]}<br />{title[1]}
           </h1>
         </header>
 
